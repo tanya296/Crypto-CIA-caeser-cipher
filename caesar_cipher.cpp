@@ -21,5 +21,15 @@ string caesar_encrypt(const string& text, int key) {
 
 // Caesar Cipher - Decrypt
 string caesar_decrypt(const string& text, int key) {
-    return caesar_encrypt(text, 26 - key); // decrypting = encrypting with inverse key
+    key = ((key % 26) + 26) % 26;
+    string result = "";
+    for (char c : text) {
+        if (isalpha(c)) {
+            char base = isupper(c) ? 'A' : 'a';
+            result += (char)((c - base - key + 26) % 26 + base);
+        } else {
+            result += c;
+        }
+    }
+    return result;
 }
